@@ -33,9 +33,22 @@ jobs:
                   call(root+'goog/cdp/execute', {'cmd':'Emulation.setDeviceMetricsOverride',
                       'params':{'width':w,'height':900,'deviceScaleFactor':1,'mobile':w<700}})
                   time.sleep(.25)
-              call(root+'url',{'url':site})
+              # A push can start this check while Pages is still serving the previous build.
+              for attempt in range(25):
+                  call(root+'url',{'url':site if not attempt else site+'?check='+str(int(time.time()))})
+                  if js('return !!q(".full-logo image") && !!getComputedStyle(document.documentElement).getPropertyValue("--sunlight")'):
+                      break
+                  time.sleep(5)
+              else: raise RuntimeError('The published page does not have the CCI triangle and theme yet')
               assert 'Creative Community Impact' in js('return document.title')
               print('Creative Community Impact homepage loaded over HTTPS')
+              assert js('return getComputedStyle(document.body).backgroundColor==="rgb(7, 19, 42)"')
+              assert js('return document.querySelectorAll(".logo use").length===2 && q(".full-logo image").getAttribute("href")==="assets/cci-logo.webp"')
+              assert js('return getComputedStyle(q(".donate")).backgroundImage.includes("rgb(255, 207, 37)")')
+              for src in ['assets/cci-logo.webp', 'icon.svg?v=triangle']:
+                  with urllib.request.urlopen(site+src, timeout=20) as response:
+                      assert response.status == 200 and response.headers.get_content_type().startswith('image/')
+              print('Verified blue and gold theme, triangle logo, and browser icon.')
               js('document.querySelectorAll("img").forEach(i=>i.loading="eager");')
               for retry in range(20):
                   if js('return [...document.images].every(i=>i.naturalWidth>0) && document.fonts.status==="loaded"'): break
@@ -48,6 +61,9 @@ jobs:
                   sizes = js('return [innerWidth,document.documentElement.scrollWidth,q("h1").offsetHeight,q(".concert").clientWidth]')
                   print('Viewport, page, heading height and illustration width', sizes)
                   assert sizes[0]==w and sizes[1]<=w+1 and sizes[2]>80 and sizes[3]>200
+                  assert js('return [...document.querySelectorAll(".logo svg")].every(s=>s.getBBox().width>90 && s.clientWidth>=50 && s.clientHeight>=40)')
+                  assert js('const b=q(".full-logo").getBoundingClientRect(); return b.width>200 && b.height>170 && b.left>=0 && b.right<=innerWidth+1')
+                  assert js('return q("header .logo").getBoundingClientRect().right <= q(".menu-actions").getBoundingClientRect().left')
                   assert js('return q(".hero-copy .actions").getBoundingClientRect().right<=innerWidth+1')
               screen(390)
               assert js('q(".menu-toggle").click();return q("#menu").clientHeight>0')

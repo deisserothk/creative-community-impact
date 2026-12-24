@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Creative Community Impact • Talent for a cause</title>
 <meta name="description" content="Creative Community Impact is a Bay Area 501(c)(3) that helps artists, athletes and performers raise money for the causes they choose. Founded by Hudson Deisseroth.">
-<meta name="theme-color" content="#100d1d">
+<meta name="theme-color" content="#07132a">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://deisserothk.github.io/creative-community-impact/">
 <meta property="og:title" content="Creative Community Impact">
@@ -14,11 +14,11 @@
 <meta property="og:url" content="https://deisserothk.github.io/creative-community-impact/">
 <meta property="og:image" content="https://deisserothk.github.io/creative-community-impact/assets/bake-sale.webp">
 <meta property="og:image:alt" content="The team behind CCI’s community bake sale">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=triangle">
 <link rel="preload" href="assets/DM-700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=blue-gold">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NGO","name":"Creative Community Impact","alternateName":"CCI","url":"https://deisserothk.github.io/creative-community-impact/","email":"hudsondeisseroth@gmail.com","founder":{"@type":"Person","name":"Hudson Deisseroth"},"areaServed":"San Francisco Bay Area"}
+{"@context":"https://schema.org","@type":"NGO","name":"Creative Community Impact","alternateName":"CCI","logo":"https://deisserothk.github.io/creative-community-impact/assets/cci-logo.webp","url":"https://deisserothk.github.io/creative-community-impact/","email":"hudsondeisseroth@gmail.com","founder":{"@type":"Person","name":"Hudson Deisseroth"},"areaServed":"San Francisco Bay Area"}
 </script>
 <script defer src="site.js"></script>
 </head>
@@ -27,11 +27,28 @@
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="brand-color" x1="0" x2="1" y1=".5" y2=".25">
-      <stop stop-color="#ad92ff"/><stop offset=".51" stop-color="#fb93dd"/><stop offset="1" stop-color="#ffbc75"/>
+      <stop stop-color="#77baff"/><stop offset=".46" stop-color="#c4d7ff"/><stop offset=".73" stop-color="#ffea94"/><stop offset="1" stop-color="#ffca22"/>
     </linearGradient>
-    <symbol id="brand" viewBox="0 0 100 57">
-      <path d="M34 21a17.2 17.2 0 1 0 0 26M73 21a17.2 17.2 0 1 0 0 26M92 19v32" stroke="url(#brand-color)" stroke-width="11" stroke-linecap="round" fill="none"/>
-      <circle cx="92" cy="6" r="6" fill="#ffbd7c"/>
+    <linearGradient id="strand" x1=".2" y1="1" x2=".56" y2="0">
+      <stop stop-color="#ffba00"/><stop offset=".55" stop-color="#ffe961"/><stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffc400"/><stop offset=".5" stop-color="#ffc400" stop-opacity=".56"/><stop offset="1" stop-color="#ffc400" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="brand" viewBox="0 0 124 108">
+      <g fill="url(#halo)">
+        <circle cx="62" cy="20" r="20"/><circle cx="23" cy="85" r="23"/><circle cx="101" cy="85" r="23"/>
+      </g>
+      <g fill="url(#strand)">
+        <path d="M14 78C32 58 35 35 55 24L59 31C45 49 42 68 28 82ZM68 30L73 22C89 38 92 58 105 74L95 81C83 62 80 43 68 30Z"/>
+        <path d="M30 78C53 77 72 81 99 81L98 91C70 88 53 94 32 90Z"/>
+      </g>
+      <path d="M31 66C48 65 35 39 51 33M76 35C91 38 77 57 98 65M40 89C53 72 70 96 85 80" stroke="#fff3bc" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <g stroke="#102455" stroke-width="1.9" stroke-linejoin="round" fill="#bfddff" paint-order="stroke">
+        <path d="M76 16H66L65 13H59L57 15V25L59 27H65L66 24H76V29L70 34H55L47 29V11L55 6H70L76 11Z"/>
+        <path d="M38 81H28L27 78H21L19 80V90L21 92H27L28 89H38V95L32 100H17L9 95V76L17 71H32L38 76Z"/>
+        <path d="M91 71H112V78H107V92H112V100H91V92H96V78H91Z"/>
+      </g>
     </symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C8.1 17 2.2 13.1 2.2 8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 9.8 3c0 5.1-5.9 9-9.8 12.5Z"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -46,7 +63,7 @@
 <header>
   <div class="wrap navbar">
     <a class="logo" href="#top" aria-label="Creative Community Impact home">
-      <svg aria-hidden="true" viewBox="0 0 100 57"><use href="#brand"/></svg><span>Creative<br>Community<br>Impact</span>
+      <svg aria-hidden="true" viewBox="0 0 124 108"><use href="#brand"/></svg><span>Creative<br>Community<br>Impact</span>
     </a>
     <nav id="menu" aria-label="Main">
       <a href="#how">How it works</a><a href="#impact">Our impact</a><a href="#events">Events</a><a href="#about">About</a><a href="#contact">Contact</a>
@@ -72,12 +89,12 @@
       <title id="performance">CCI founder Hudson Deisseroth singing and playing acoustic guitar</title>
       <defs>
         <linearGradient id="sun" x1=".78" y1="0" x2=".23" y2=".95">
-          <stop stop-color="#ffca70"/><stop offset=".23" stop-color="#ff906b"/><stop offset=".52" stop-color="#f365aa"/><stop offset=".81" stop-color="#a064fd"/><stop offset="1" stop-color="#705af9"/>
+          <stop stop-color="#fff2a8"/><stop offset=".23" stop-color="#ffcb18"/><stop offset=".36" stop-color="#ffe586"/><stop offset=".54" stop-color="#aecfff"/><stop offset=".81" stop-color="#478aff"/><stop offset="1" stop-color="#1752e1"/>
         </linearGradient>
         <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="59" y1="525" x2="659" y2="222">
-          <stop stop-color="#9d79ff"/><stop offset=".31" stop-color="#d3a2ff"/><stop offset=".63" stop-color="#ff9cc8"/><stop offset="1" stop-color="#ffdb8c"/>
+          <stop stop-color="#56a2ff"/><stop offset=".31" stop-color="#9ddfff"/><stop offset=".63" stop-color="#fff0b0"/><stop offset="1" stop-color="#ffcf25"/>
         </linearGradient>
-        <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><circle r="1.15" cy="3" cx="3" fill="#251040"/></pattern>
+        <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><circle r="1.15" cy="3" cx="3" fill="#082758"/></pattern>
         <filter id="paper" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/>
           <feColorMatrix type="saturate" values="0"/>
@@ -102,17 +119,17 @@
         <path d="M567 422C419 535 206 585 76 550" stroke="url(#ribbon)" stroke-width="4" stroke-linecap="round" fill="none" class="lit"/>
       </g>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M237 106q-17-13-34-24m51 7q-7-19-11-31m-22 66-32-3" stroke="#ffb07c" stroke-width="7"/>
-        <g stroke="#ddbeff" stroke-width="6.2" transform="translate(527 42) rotate(13)"><path d="M15 55V12L58 -5V36M16 23 58 6"/><ellipse cx="5.5" cy="58" rx="10.7" ry="7.6" transform="rotate(-36 5 58)"/><ellipse cx="49" cy="39" rx="10.5" ry="7.5" transform="rotate(-36 49 39)"/></g>
-        <path stroke="#ffad98" stroke-width="5" d="M568 561C569 526 540 512 529 529C516 548 549 567 575 577C585 561 616 528 601 515C587 503 570 523 568 561Z" transform="rotate(9 567 547)"/>
+        <path d="M237 106q-17-13-34-24m51 7q-7-19-11-31m-22 66-32-3" stroke="#ffda3c" stroke-width="7"/>
+        <g stroke="#a2caff" stroke-width="6.2" transform="translate(527 42) rotate(13)"><path d="M15 55V12L58 -5V36M16 23 58 6"/><ellipse cx="5.5" cy="58" rx="10.7" ry="7.6" transform="rotate(-36 5 58)"/><ellipse cx="49" cy="39" rx="10.5" ry="7.5" transform="rotate(-36 49 39)"/></g>
+        <path stroke="#ffde56" stroke-width="5" d="M568 561C569 526 540 512 529 529C516 548 549 567 575 577C585 561 616 528 601 515C587 503 570 523 568 561Z" transform="rotate(9 567 547)"/>
       </g>
       <g class="stars">
-        <use href="#spark" width="52" height="64" x="64" y="151" fill="#ffdd96"/>
-        <use href="#spark" width="21" height="26" x="121" y="141" fill="#ffae72"/>
-        <use href="#spark" width="38" height="48" x="610" y="441" fill="#ffda98"/>
-        <use href="#spark" width="22" height="26" x="579" y="471" fill="#eca3ff"/>
-        <use href="#spark" width="25" height="31" x="107" y="577" fill="#c1a2ff"/>
-        <use href="#spark" width="17" height="22" x="648" y="125" fill="#ffb2d6"/>
+        <use href="#spark" width="52" height="64" x="64" y="151" fill="#ffdd4d"/>
+        <use href="#spark" width="21" height="26" x="121" y="141" fill="#ffe9a2"/>
+        <use href="#spark" width="38" height="48" x="610" y="441" fill="#ffe178"/>
+        <use href="#spark" width="22" height="26" x="579" y="471" fill="#87c4ff"/>
+        <use href="#spark" width="25" height="31" x="107" y="577" fill="#acd6ff"/>
+        <use href="#spark" width="17" height="22" x="648" y="125" fill="#ffdb46"/>
       </g>
     </svg>
   </figure>
@@ -120,35 +137,35 @@
 <section class="highlights" aria-label="Impact at a glance">
   <div class="wrap facts">
     <div class="fact">
-      <svg viewBox="0 0 64 62" aria-hidden="true" class="fact-art pink"><path d="M31 52C21 44 8 36 8 23C8 11 23 9 31 20C38 8 55 10 55 23C55 35 41 45 31 52Z"/><path d="m9 9-3-4m23 5-1-6M51 9l4-5M5 16 1 15m56 26 5 1m-9 5 3 4M11 43l-5 3"/></svg>
+      <svg viewBox="0 0 64 62" aria-hidden="true" class="fact-art ice"><path d="M31 52C21 44 8 36 8 23C8 11 23 9 31 20C38 8 55 10 55 23C55 35 41 45 31 52Z"/><path d="m9 9-3-4m23 5-1-6M51 9l4-5M5 16 1 15m56 26 5 1m-9 5 3 4M11 43l-5 3"/></svg>
       <div><strong>100%</strong><span>of event donations go to charity</span></div>
     </div>
     <div class="fact">
-      <svg viewBox="0 0 66 60" aria-hidden="true" class="fact-art peach"><path d="M16 31V17m0 14c8 2 24 2 31 0V17M16 34v12c2 7 30 7 31 0V33"/><ellipse cx="31.5" cy="17" rx="15.5" ry="6"/><path d="M16 36c0 8 30 8 31 0M6 12v12m-5-6h10M56 3c0 7-2 10-7 11 5 0 7 4 7 10 0-6 2-10 8-10-6-1-8-3-8-11ZM53 37h10m-5-5v10"/></svg>
+      <svg viewBox="0 0 66 60" aria-hidden="true" class="fact-art gold"><path d="M16 31V17m0 14c8 2 24 2 31 0V17M16 34v12c2 7 30 7 31 0V33"/><ellipse cx="31.5" cy="17" rx="15.5" ry="6"/><path d="M16 36c0 8 30 8 31 0M6 12v12m-5-6h10M56 3c0 7-2 10-7 11 5 0 7 4 7 10 0-6 2-10 8-10-6-1-8-3-8-11ZM53 37h10m-5-5v10"/></svg>
       <div><strong>~$650</strong><span>raised at our first bake sale</span></div>
     </div>
     <div class="fact">
-      <svg class="fact-art purple" aria-hidden="true" viewBox="0 0 68 60"><circle cx="34" cy="17" r="9"/><path d="M18 51c0-12 6-19 16-19s16 7 16 19M11 36c-5 1-8 6-8 14M57 36c5 1 8 6 8 14M15 30a7 7 0 1 1 3-13M52 30a7 7 0 1 0-3-13"/></svg>
+      <svg class="fact-art sky" aria-hidden="true" viewBox="0 0 68 60"><circle cx="34" cy="17" r="9"/><path d="M18 51c0-12 6-19 16-19s16 7 16 19M11 36c-5 1-8 6-8 14M57 36c5 1 8 6 8 14M15 30a7 7 0 1 1 3-13M52 30a7 7 0 1 0-3-13"/></svg>
       <div><strong>3</strong><span>causes supported so far</span></div>
     </div>
   </div>
 </section>
 <section class="wrap section how" id="how" aria-labelledby="how-title">
-  <div class="eyebrow purple">How it works</div>
+  <div class="eyebrow sky">How it works</div>
   <h2 id="how-title">You choose the cause. <br>We help you <span class="gradient">raise the funds.</span></h2>
   <div class="steps">
     <article>
-      <span class="step pink">01</span>
+      <span class="step ice">01</span>
       <h3>Bring your idea</h3>
       <p>Play a set, sell your artwork, or organize a charity match. Tell us what you’d like to do and who you’d like to help. All ages are welcome.</p>
     </article>
     <article>
-      <span class="step peach">02</span>
+      <span class="step gold">02</span>
       <h3>Invite your community</h3>
       <p>We’ll help you plan the event and set up a way to collect donations. You can focus on your performance and getting friends and neighbors there.</p>
     </article>
     <article>
-      <span class="step purple">03</span>
+      <span class="step sky">03</span>
       <h3>Give every dollar</h3>
       <p>CCI sends 100% of event donations to your chosen charity. You and the charity each receive a letter documenting the fundraiser.</p>
     </article>
@@ -168,7 +185,7 @@
       </div>
     </div>
     <div>
-      <div class="eyebrow peach">Our impact</div>
+      <div class="eyebrow gold">Our impact</div>
       <h2 id="impact-title">It started with a <span class="gradient">bake sale.</span></h2>
       <p>Our first fundraiser brought in about $650 in one afternoon. We split it evenly between Make-A-Wish and the Sheldrick Wildlife Trust.</p>
       <p>Since then, our work has grown to include cancer research at Stanford. Separately, we earned $2,000 designing a logo for another nonprofit. That money helps cover CCI’s operating costs so our event donations can go entirely to charity.</p>
@@ -177,7 +194,7 @@
   </div>
 </section>
 <section class="wrap section events" id="events" aria-labelledby="event-title">
-  <div class="eyebrow pink">Events</div>
+  <div class="eyebrow ice">Events</div>
   <h2 id="event-title">Join us in the Bay Area</h2>
   <div class="event-row">
     <svg class="event-icon" viewBox="0 0 96 96" aria-hidden="true">
@@ -198,10 +215,10 @@
   <div class="wrap section split about">
     <div class="portrait">
       <img loading="lazy" src="assets/hudson.webp" width="1200" height="2609" alt="Hudson Deisseroth performing with his acoustic guitar.">
-      <svg viewBox="0 0 80 82" aria-hidden="true"><use href="#spark" x="2" y="17" width="48" height="60" fill="#ffd598"/><use href="#spark" x="47" y="0" width="24" height="33" fill="#ff94bd"/></svg>
+      <svg viewBox="0 0 80 82" aria-hidden="true"><use href="#spark" x="2" y="17" width="48" height="60" fill="#ffdd60"/><use href="#spark" x="47" y="0" width="24" height="33" fill="#89caff"/></svg>
     </div>
     <div>
-      <div class="eyebrow purple">Meet the founder</div>
+      <div class="eyebrow sky">Meet the founder</div>
       <h2 id="about-title">Hudson Deisseroth</h2>
       <p>I founded Creative Community Impact because I know how much young artists and athletes want to help, and how hard it can be to set up a fundraiser on your own.</p>
       <p>I play rock and jazz guitar with Art in Unusual Places, design logos for nonprofits, and compete in wrestling and track and field. I’ve also worked on immunology and cancer research at Stanford.</p>
@@ -211,17 +228,40 @@
   </div>
 </section>
 <section class="section wrap closing" id="contact" aria-labelledby="contact-title">
-  <div class="eyebrow peach">Get involved</div>
+  <div class="contact-copy">
+  <div class="eyebrow gold">Get involved</div>
   <h2 id="contact-title">What would you love <br>to <span class="gradient">do for a cause?</span></h2>
   <p>Share an idea, volunteer at an event, or offer a space to host one. We’d love to hear from you.</p>
   <div class="actions"><button class="btn primary" data-open="join">Get involved <svg class="icon"><use href="#diag"/></svg></button>
   <button class="btn secondary" data-open="give"><svg class="icon"><use href="#heart"/></svg>Donate</button></div>
   <div class="contact-line"><a href="mailto:hudsondeisseroth@gmail.com">hudsondeisseroth@gmail.com</a><button class="copy" data-copy="email" aria-label="Copy CCI email address"><svg class="icon"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg></button><span class="note" role="status"></span></div>
+  </div>
+  <div class="brand-art">
+    <svg class="full-logo" viewBox="8 0 1210 1050" role="img" aria-label="Creative Community Impact’s blue C, C and I joined by a glowing yellow triangle">
+      <defs>
+        <!-- Let the navy page show through the white paper of the original artwork. -->
+        <filter id="on-navy" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+          <feColorMatrix in="SourceGraphic" result="gold" values="0 0 0 0 1  -1 1 0 0 1  -1 0 0 0 1  0 0 -1.08 0 1.066"/>
+          <feColorMatrix in="SourceGraphic" result="letters" values=".45 0 0 0 .38  0 .5 0 0 .46  0 0 0 0 1  -10 0 10 0 -.14"/>
+          <feColorMatrix in="SourceGraphic" result="silk" values="0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .81  0 -24 24 0 -.23"/>
+          <feColorMatrix in="SourceGraphic" result="ribbon-light" values="0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .18  0 1.25 -1.25 0 -.32"/>
+          <feMerge><feMergeNode in="ribbon-light"/><feMergeNode in="gold"/><feMergeNode in="silk"/><feMergeNode in="letters"/></feMerge>
+        </filter>
+      </defs>
+      <image href="assets/cci-logo.webp" x="0" y="0" width="1218" height="1116" filter="url(#on-navy)"/>
+    </svg>
+    <svg class="dust stars" aria-hidden="true" viewBox="0 0 480 420">
+      <use href="#spark" width="31" height="38" x="84" y="96" fill="#ffdc55"/>
+      <use href="#spark" width="15" height="19" x="113" y="82" fill="#c6ddff"/>
+      <use href="#spark" width="22" height="27" x="387" y="138" fill="#a3ccff"/>
+      <use href="#spark" width="28" height="34" x="248" y="349" fill="#ffd342"/>
+    </svg>
+  </div>
 </section>
 </main>
 <footer>
   <div class="wrap footer-in">
-    <a class="logo" href="#top" aria-label="Creative Community Impact home"><svg aria-hidden="true" viewBox="0 0 100 57"><use href="#brand"/></svg><span>Creative<br>Community<br>Impact</span></a>
+    <a class="logo" href="#top" aria-label="Creative Community Impact home"><svg aria-hidden="true" viewBox="0 0 124 108"><use href="#brand"/></svg><span>Creative<br>Community<br>Impact</span></a>
     <div class="legal">© <span id="year">2026</span> Creative Community Impact<span aria-hidden="true"> · </span>501(c)(3) nonprofit</div>
     <button class="foot-link" data-open="privacy">Privacy</button>
     <a class="back" href="#top">Back to top <svg class="icon"><use href="#right"/></svg></a>
@@ -231,7 +271,7 @@
 <dialog id="give" aria-labelledby="give-title">
   <div class="box">
     <button class="round close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-    <div class="eyebrow pink">Donate through CCI</div>
+    <div class="eyebrow ice">Donate through CCI</div>
     <h2 id="give-title">Support a fundraiser</h2>
     <p>Email Hudson at Creative Community Impact for current fundraising opportunities and instructions on how to give. If you have an event or creator in mind, include their name.</p>
     <p>CCI sends all event donations to the charity the creator selects. Please leave payment and bank details out of your email.</p>
@@ -242,7 +282,7 @@
 <dialog id="join" aria-labelledby="join-title">
   <div class="box">
     <button class="round close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-    <div class="eyebrow purple">Get involved</div>
+    <div class="eyebrow sky">Get involved</div>
     <h2 id="join-title">Introduce yourself</h2>
     <form id="signup" method="dialog">
       <p class="form-intro">Create a message for Hudson. You’ll review it here, then send it from your email app.</p>
@@ -270,7 +310,7 @@
 <dialog id="story" aria-labelledby="story-title">
   <article class="box">
     <button class="round close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-    <div class="eyebrow peach">From the founder</div>
+    <div class="eyebrow gold">From the founder</div>
     <h2 id="story-title">Introducing Creative Community Impact</h2>
     <p>When I started CCI, I wanted young musicians to have a way to play a show for a cause they care about.</p>
     <p>Our first event was a community bake sale. In one afternoon we raised about $650, including roughly $150 that people gave on the spot through Square. We split the proceeds equally between Make-A-Wish and the Sheldrick Wildlife Trust.</p>
@@ -284,7 +324,7 @@
 <dialog id="privacy" aria-labelledby="privacy-title">
   <div class="box">
     <button class="round close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-    <div class="eyebrow purple">Privacy</div>
+    <div class="eyebrow sky">Privacy</div>
     <h2 id="privacy-title">Your information</h2>
     <p>This site uses no advertising cookies or analytics. GitHub Pages hosts the site and may log technical information such as your IP address when you visit.</p>
     <p>The introduction form builds an email on your device. CCI receives your message only when you send it. Closing the form clears the fields on this page. Please keep financial or sensitive details out of email.</p>
