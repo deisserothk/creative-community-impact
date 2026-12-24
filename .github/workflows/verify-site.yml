@@ -12,10 +12,12 @@ jobs:
       - name: Load the public site and exercise its controls in Chrome
         shell: python
         run: |
-          import json, subprocess, time, urllib.request
+          import json, os, subprocess, time, urllib.request
           from urllib.parse import unquote
 
-          site = 'https://deisserothk.github.io/creative-community-impact/'
+          canonical = "https://creativecommunityimpact.org/"
+          owner, project = os.environ["GITHUB_REPOSITORY"].lower().split("/")
+          site = f"https://{owner}.github.io/{project}/"
           driver = subprocess.Popen(['chromedriver', '--port=9515'])
           def call(path, payload=None):
               data = None if payload is None else json.dumps(payload).encode()
@@ -36,12 +38,14 @@ jobs:
               # A push can start this check while Pages is still serving the previous build.
               for attempt in range(25):
                   call(root+'url',{'url':site if not attempt else site+'?check='+str(int(time.time()))})
-                  if js('return !!q(".full-logo image") && !!getComputedStyle(document.documentElement).getPropertyValue("--sunlight")'):
+                  if js('return q("link[rel=canonical]")?.href') == canonical and js('return !!q(".full-logo image") && !!getComputedStyle(document.documentElement).getPropertyValue("--sunlight")'):
                       break
                   time.sleep(5)
               else: raise RuntimeError('The published page does not have the CCI triangle and theme yet')
               assert 'Creative Community Impact' in js('return document.title')
-              print('Creative Community Impact homepage loaded over HTTPS')
+              assert owner not in js('return document.documentElement.outerHTML.toLowerCase()')
+              assert js('return location.protocol') == 'https:'
+              print('Creative Community Impact loaded with clean public metadata over HTTPS')
               assert js('return getComputedStyle(document.body).backgroundColor==="rgb(7, 19, 42)"')
               assert js('return document.querySelectorAll(".logo use").length===2 && q(".full-logo image").getAttribute("href")==="assets/cci-logo.webp"')
               assert js('return getComputedStyle(q(".donate")).backgroundImage.includes("rgb(255, 207, 37)")')

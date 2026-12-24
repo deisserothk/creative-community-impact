@@ -83,9 +83,9 @@ jobs:
               apex = {v['data'] for v in a.get('Answer',[]) if v['type']==1}
               alias = {v['data'].rstrip('.').lower() for v in www.get('Answer',[]) if v['type']==5}
               print('Current apex A records', sorted(apex))
-              print('Current WWW alias', sorted(alias))
+              print('WWW uses the Pages address', (os.environ['GITHUB_REPOSITORY_OWNER'].lower() + '.github.io') in alias)
               if apex == expected:
-                  pages = 'apex-and-www' if 'deisserothk.github.io' in alias else 'apex-only'
+                  pages = 'apex-and-www' if (os.environ['GITHUB_REPOSITORY_OWNER'].lower() + '.github.io') in alias else 'apex-only'
           result = {'registry':reg, 'dns':dns, 'pages':pages}
           with open(os.environ['GITHUB_OUTPUT'],'a') as out, open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
               for key, value in result.items():
@@ -113,3 +113,40 @@ jobs:
       - name: WWW points to the expected Pages site
         if: steps.check.outputs.pages == 'apex-and-www'
         run: echo "WWW also configured."
+      - name: Verify public site routing, HTTPS, and canonical URL
+        if: inputs.domain == 'creativecommunityimpact.org'
+        shell: python
+        run: |
+          import http.client
+          import os
+          from urllib.parse import urljoin, urlsplit
+
+          domain = "creativecommunityimpact.org"
+          original = os.environ["GITHUB_REPOSITORY_OWNER"].lower() + ".github.io"
+
+          def inspect_site(scheme, host, path="/"):
+              client = (http.client.HTTPSConnection if scheme=="https" else http.client.HTTPConnection)(host,timeout=12)
+              label = scheme + " " + ("legacy" if host == original else host)
+              try:
+                  client.request("GET",path,headers={"User-Agent": "CCI website domain verification", "Cache-Control":"no-cache"})
+                  res = client.getresponse()
+                  content = res.read(120000).decode("utf8","replace").lower()
+                  dest = urlsplit(urljoin(scheme + "://" + host + path,res.getheader("location") or ""))
+                  redirect = "none"
+                  if res.getheader("location"):
+                      redirect = {original:"legacy",domain:"apex","www."+domain:"www"}.get(dest.hostname,"other") + " " + dest.scheme
+                  print("Site check",label, res.status, "redirect",redirect,
+                        "Pages",bool(res.getheader('x-github-request-id')) or "github pages site here" in content,
+                        "CCI", "turning talent" in content and "creative community impact" in content,
+                        "custom metadata", 'rel="canonical" href="https://'+domain+'/"' in content,
+                        "owner in document", os.environ['GITHUB_REPOSITORY_OWNER'].lower() in content,
+                        "Cloudflare", bool(res.getheader("cf-ray")))
+              except (OSError,http.client.HTTPException) as exc:
+                  print("Site check",label, type(exc).__name__)
+              finally:
+                  client.close()
+
+          for host in (domain,"www."+domain):
+              for scheme in ("https","http"):
+                  inspect_site(scheme,host)
+          inspect_site("https",original,"/" + os.environ["GITHUB_REPOSITORY"].split("/")[1] + "/")
