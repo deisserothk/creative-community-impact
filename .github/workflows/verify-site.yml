@@ -1,0 +1,68 @@
+name: Verify the CCI website
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/verify-site.yml']
+permissions: {}
+jobs:
+  live-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Load the public site and exercise its controls in Chrome
+        shell: python
+        run: |
+          import json, subprocess, time, urllib.request
+          from urllib.parse import unquote
+
+          site = 'https://deisserothk.github.io/creative-community-impact/'
+          driver = subprocess.Popen(['chromedriver', '--port=9515'])
+          def call(path, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request('http://localhost:9515/' + path, data, {'Content-Type':'application/json'})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  return json.load(response)['value']
+          try:
+              time.sleep(2)
+              caps = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--window-size=1440,960']}}
+              sid = call('session', {'capabilities':{'alwaysMatch':caps}})['sessionId']
+              root = 'session/' + sid + '/'
+              def js(script):
+                  return call(root+'execute/sync', {'script':'const q=s=>document.querySelector(s); '+script,'args':[]})
+              def screen(w):
+                  call(root+'goog/cdp/execute', {'cmd':'Emulation.setDeviceMetricsOverride',
+                      'params':{'width':w,'height':900,'deviceScaleFactor':1,'mobile':w<700}})
+                  time.sleep(.25)
+              call(root+'url',{'url':site})
+              assert 'Creative Community Impact' in js('return document.title')
+              print('Creative Community Impact homepage loaded over HTTPS')
+              js('document.querySelectorAll("img").forEach(i=>i.loading="eager");')
+              for retry in range(20):
+                  if js('return [...document.images].every(i=>i.naturalWidth>0) && document.fonts.status==="loaded"'): break
+                  time.sleep(.5)
+              else: raise RuntimeError('Check photo and font assets')
+              assert js('return document.fonts.check("700 20px DM") && getComputedStyle(q(".hero")).display==="flex"')
+              assert js('return [...document.links].filter(a=>a.protocol==="mailto:").every(a=>a.pathname==="hudsondeisseroth@gmail.com")')
+              for w in [320, 375, 414, 700, 768, 900, 1024, 1280, 1440, 1920]:
+                  screen(w)
+                  sizes = js('return [innerWidth,document.documentElement.scrollWidth,q("h1").offsetHeight,q(".concert").clientWidth]')
+                  print('Viewport, page, heading height and illustration width', sizes)
+                  assert sizes[0]==w and sizes[1]<=w+1 and sizes[2]>80 and sizes[3]>200
+                  assert js('return q(".hero-copy .actions").getBoundingClientRect().right<=innerWidth+1')
+              screen(390)
+              assert js('q(".menu-toggle").click();return q("#menu").clientHeight>0')
+              js('q(".menu-toggle").click()')
+              assert js('q(".next").click();return q("#counter").textContent==="2 / 3"')
+              assert js('q(".prev").click();return q("#counter").textContent==="1 / 3"')
+              assert js('q(".donate").click();return q("#give").open && q("#give .btn").href.startsWith("mailto:hudsondeisseroth@gmail.com?")')
+              js('q("#give .close").click();q(".hero-copy button").click()')
+              assert js('return q("#join").open && !q("#signup").checkValidity()')
+              js('q("[name=name]").value="Test";q("[name=email]").value="test@example.org";q("[name=interest]").selectedIndex=1;q("[name=idea]").value="Art & music";q("#signup").requestSubmit()')
+              assert js('return !q("#review").hidden && q("#compose").href.startsWith("mailto:hudsondeisseroth@gmail.com?")')
+              assert 'Art & music' in unquote(js('return q("#compose").href'))
+              js('q("#edit").click();q("#join .close").click()')
+              time.sleep(.3)
+              assert js('return q("[name=name]").value==="" && q("#draft").textContent===""')
+              print('Menu, gallery, donation and introduction checks passed. No email sent.')
+          finally:
+              driver.terminate()
