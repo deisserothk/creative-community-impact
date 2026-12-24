@@ -40,6 +40,79 @@ jobs:
                   reg = 'registered'
           except Exception as exc:
               print("Registry check failed", type(exc).__name__)
+          if reg == 'inconclusive':
+              import socket
+              try:
+                  # Use the registry's public WHOIS record. Never print registrant details.
+                  with socket.create_connection(('whois.publicinterestregistry.org', 43), timeout=9) as sock:
+                      sock.sendall((name + '\r\n').encode('ascii'))
+                      response = sock.makefile('rb').read(32768).decode('utf-8', 'replace')
+                  if re.search(r'^Domain Name:\s*'+re.escape(name)+r'\s*
+          try:
+              status, reply = read_json('https://dns.google/resolve?type=NS&name=' + name)
+              if status == 200 and reply.get('Status') == 3:
+                  dns = 'nxdomain'
+              elif status == 200 and reply.get('Status') == 0:
+                  dns = 'delegated' if any(a.get('type') == 2 for a in reply.get('Answer',[])) else 'no-ns'
+          except Exception as exc:
+              print("DNS check failed", type(exc).__name__)
+          if dns == 'delegated':
+              servers = {item['data'].lower() for item in reply.get('Answer',[]) if item['type']==2 and item['name'].lower().rstrip('.')==name}
+              print('Domain nameservers', sorted(servers))
+              try:
+                  q = urllib.request.Request('https://cloudflare-dns.com/dns-query?name='+name+'&type=NS', headers={'Accept':'application/dns-json'})
+                  with urllib.request.urlopen(q, timeout=10) as r:
+                      compare = {item['data'].lower() for item in json.load(r).get('Answer',[]) if item['type']==2 and item['name'].lower().rstrip('.')==name}
+                  print('Nameservers confirmed by both resolvers', sorted(servers & compare))
+              except Exception as exc:
+                  print('Secondary resolver unavailable', type(exc).__name__)
+          pages = 'unconfigured'
+          if dns == 'delegated':
+              expected = {'185.199.' + str(i) + '.153' for i in range(108,112)}
+              _, a = read_json('https://dns.google/resolve?type=A&name=' + name)
+              _, www = read_json('https://dns.google/resolve?type=CNAME&name=www.' + name)
+              apex = {v['data'] for v in a.get('Answer',[]) if v['type']==1}
+              alias = {v['data'].rstrip('.').lower() for v in www.get('Answer',[]) if v['type']==5}
+              print('Current apex A records', sorted(apex))
+              print('Current WWW alias', sorted(alias))
+              if apex == expected:
+                  pages = 'apex-and-www' if 'deisserothk.github.io' in alias else 'apex-only'
+          result = {'registry':reg, 'dns':dns, 'pages':pages}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out, open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+              for key, value in result.items():
+                  print(key, value)
+                  print(key+'='+value, file=out)
+                  print('- '+key.title()+' — '+value, file=summary)
+      - name: Registry reports no domain record
+        if: steps.check.outputs.registry == 'no-record'
+        run: echo "Check availability and price with a registrar before purchase."
+      - name: Domain is registered
+        if: steps.check.outputs.registry == 'registered'
+        run: echo "Verify ownership before connecting this domain."
+      - name: Registry status inconclusive
+        if: steps.check.outputs.registry == 'inconclusive'
+        run: echo "Do not infer availability from DNS alone."
+      - name: Domain does not exist in public DNS
+        if: steps.check.outputs.dns == 'nxdomain'
+        run: echo "No DNS entry."
+      - name: Domain has delegated nameservers
+        if: steps.check.outputs.dns == 'delegated'
+        run: echo "DNS is delegated."
+      - name: Apex points to Pages
+        if: steps.check.outputs.pages != 'unconfigured'
+        run: echo "Apex targets GitHub Pages."
+      - name: WWW points to the expected Pages site
+        if: steps.check.outputs.pages == 'apex-and-www'
+        run: echo "WWW also configured."
+,response,re.I|re.M):
+                      reg = 'registered'
+                      for line in response.splitlines():
+                          if line.startswith(('Creation Date:', 'Registrar:', 'Registry Expiry Date:')):
+                              print(line[:100])
+                  elif re.search(r'^(Domain not found|NOT FOUND|No match for)', response, re.I|re.M):
+                      reg = 'no-record'
+              except OSError as exc:
+                  print('WHOIS status unavailable', type(exc).__name__)
           dns = 'inconclusive'
           try:
               status, reply = read_json('https://dns.google/resolve?type=NS&name=' + name)
