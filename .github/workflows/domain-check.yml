@@ -135,6 +135,10 @@ jobs:
                   redirect = "none"
                   if res.getheader("location"):
                       redirect = {original:"legacy",domain:"apex","www."+domain:"www"}.get(dest.hostname,"other") + " " + dest.scheme
+                  if host == "www." + domain:
+                      exact = bool(res.getheader("location")) and res.status == 301 and dest.geturl() == "https://" + domain + path
+                      print("WWW redirect", scheme, path, "status", res.status, "exact match", exact)
+                      return exact
                   print("Site check",label, res.status, "redirect",redirect,
                         "Pages",bool(res.getheader('x-github-request-id')) or "github pages site here" in content,
                         "CCI", "turning talent" in content and "creative community impact" in content,
@@ -146,7 +150,14 @@ jobs:
               finally:
                   client.close()
 
-          for host in (domain,"www."+domain):
-              for scheme in ("https","http"):
-                  inspect_site(scheme,host)
+          for scheme in ("https","http"):
+              inspect_site(scheme,domain)
+          # A proxied www record can redirect at Cloudflare without a public CNAME.
+          tests = [inspect_site(scheme, "www." + domain, path)
+                   for scheme in ("http", "https")
+                   for path in ("/", "/icon.svg?source=cci&test=www")]
+          result = "passed" if all(tests) else "incomplete"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("- WWW redirects to the HTTPS root domain, retaining paths and query strings — " + result, file=summary)
+          print("WWW redirects", result)
           inspect_site("https",original,"/" + os.environ["GITHUB_REPOSITORY"].split("/")[1] + "/")
